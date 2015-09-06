@@ -54,3 +54,60 @@ func main() {
 }
 
 ```
+
+## Extending Classes
+
+When you extend a class it means that the new class inherits
+all the members from the class it is extending. The syntax for this is:
+```
+class <FirstClass> {
+    <FirstFuncs>
+}
+
+class <SecondClass> : <FirstClass> {
+    <SecondFuncs>
+}
+
+func main() {
+    <FirstClass>.<FirstFuncs>();
+    <SecondClass>.<SecondFuncs>();
+    <SecondClass>.<SecondFuncs>();
+}
+```
+
+In this case SecondClass inherits all the funcs from the first class.
+SecondClass now has all of the new functions it declares plus everything
+from the first class. Here's an example of extending in action:
+```
+class Dog {
+        func new(name) {
+                this.Name := name;
+        }
+
+        func showName(this) {
+                println(this.Name);
+        }
+
+        func bark(this) {
+                println("Woof!");
+        }
+}
+
+class BigDog : Dog {
+        func new() {
+        }
+
+        func growl(this) {
+                println("GRRRR");
+        }
+}
+
+func main() {
+        fiddo := new Dog("Fiddo");
+        fiddo.showName();
+        fiddo.bark();
+        bigDog := new BigDog();
+        bigDog.bark();
+        bigDog.growl();
+}
+```
