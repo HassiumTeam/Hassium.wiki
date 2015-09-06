@@ -6,7 +6,7 @@
 *(property)*
 Returns the number of elements in the Array.
 ```go
-println("There is ", myArray.length, " elements in the array.");
+println("There are ", myArray.length, " elements in the array.");
 ```
 
 #### ```string Array.toString()```
