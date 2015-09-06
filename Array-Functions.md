@@ -30,7 +30,7 @@ theArray.remove(myItem);
 #### ```array Array.resize(number length)```
 Resizes the array and returns it.
 ```go
-newArray := oldArray.resize(5);
+newArray = oldArray.resize(5);
 ```
 
 #### ```string Array.join(string separator [default: ""])```
@@ -52,21 +52,21 @@ if (thePeople.contains("George Clooney")) {
 #### ```object Array.op(func[x, y] f)```
 Performs an operation on each element of the array and return the final result.
 ```go
-totalSum := theArray.op([x, y] => x + y);
+totalSum = theArray.op([x, y] => x + y);
 ``` 
 Here, ```totalSum``` is the sum of all the elements of ```theArray```.
 
 #### ```array Array.select(func[x] f)```
 Projects each element of a sequence into a new form.
 ```go
-cities := employees.select(x => x.city);
+cities = employees.select(x => x.city);
 ```
 In this example, ```cities``` is an array containing the city of each employee.
 
 #### ```array Array.where(func[x] f)```
 Filters a sequence of values based on a predicate.
 ```go
-newYorkers := students.where(x => x.city = "New York");
+newYorkers = students.where(x => x.city == "New York");
 ```
 Here, ```newYorkers``` is an array containing all the students that live in New York.
 
@@ -82,14 +82,14 @@ This example checks if ```theArray``` contains any element whose length is great
 #### ```object Array.first(func[x] f)```
 Returns the first element of the array that matches the specified condition.
 ```go
-firstOne := theArray.first(x => tostr(x).contains("d"));
+firstOne = theArray.first(x => tostr(x).contains("d"));
 ```
 In the code above, ```firstOne``` is the first element of ```theArray``` that contains the letter **d**.
 
 #### ```object Array.last(func[x] f)```
 Opposite of the ```Array.first``` function, returns the last element of the array that matches the specified condition.
 ```go
-lastOne := theArray.last(x => tostr(x).contains("f"));
+lastOne = theArray.last(x => tostr(x).contains("f"));
 ```
 In the code above, ```lastOne``` is the last element of ```theArray``` that contains the letter **f**.
 
@@ -97,9 +97,9 @@ In the code above, ```lastOne``` is the last element of ```theArray``` that cont
 #### ```array Array.zip(array other, func[x, y] f)```
 Applies a specified function to the elements of two sequences, producing a sequence of results.
 ```go
-test1 := ["A", "B", "C", "D", "E"];
-test2 := [1, 2, 3, 4, 5];
-result := test1.zip(test2, [x, y] => x + y);
+test1 = ["A", "B", "C", "D", "E"];
+test2 = [1, 2, 3, 4, 5];
+result = test1.zip(test2, [x, y] => x + y);
 ```
 Here, the ```zip``` function applies the function ```x + y``` to the elements of test1 and test2. ```x``` corresponds to test1 and ```y``` corresponds to test2 (it will do ```A + 1```, ```B + 2```, etc). So after running the code, result is 
 ```go
