@@ -49,3 +49,26 @@ println("Enter a number to abs: ");
 num = input();
 println(abs(num));
 ```
+
+The Math class also contains functions:
+```
+acos
+asin
+atan
+atan2
+ceil
+cos
+cosh
+exp
+floor
+ln
+log
+log10
+max
+min
+round
+sin
+sinh
+tan
+tanh
+```
