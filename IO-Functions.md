@@ -1,5 +1,7 @@
 # IO Functions
 
+To use these functions you must put a ```use IO;``` in your source.
+
 ## File Class
 
 #### null File.writeText(string path, string contents)
