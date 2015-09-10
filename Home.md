@@ -10,4 +10,4 @@ sb.append("There");
 println(sb.toString());
 ```
 
-There is also a page called General Guide which introduces Hassium to people who have never programmed before.
+There is also a page called General Guide which introduces Hassium to people who have never programmed before, which can be found [here](https://github.com/HassiumTeam/Hassium/wiki/General-Guide).
