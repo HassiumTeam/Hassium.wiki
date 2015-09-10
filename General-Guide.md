@@ -21,7 +21,7 @@ Now run ```hassium test.has```. The output on the console should be: ```Hello, W
 Congratulations! You have just run your first Hassium program. Give yourself a pat on the back.
 
 ## Part 2: The Basics of a Hassium Program
-Now let's take a look at the hello world program we wrote in Part 1. In Hassium, every program has a func main(). Func is short for function, which if you've ever programmed before or know basic math, should be familiar. A function is a block of code that is executed by the Hassium interpreter. Just like in most programming languages, main() is the first function to get called, executing the code inside.
+Now let's take a look at the hello world program we wrote in Part 1. In Hassium, every program has a ```func main()```. Func is short for function, which if you've ever programmed before or know basic math, should be familiar. A function is a block of code that is executed by the Hassium interpreter. Just like in most programming languages, main() is the first function to get called, executing the code inside.
 
 In our example, the code inside main() is ```println("Hello, World!");```. println is a function call that is builtin to Hassium, short for print line. It takes in what is called an argument, which here is the string ```"Hello, World"``` and writes it on the screen, then a newline or ```\n``` character following it.
 
@@ -40,3 +40,20 @@ func main() {
 ```
 
 The function ```input()``` takes input from the keyboard and returns it back, in this case, to the variable text. Text is then displayed to the screen alongside a message. Notice the ```+``` between the string ```"You entered: "``` and the variable ```text```. This concatenates the two strings together into one argument to send to the println function.
+
+## Part 4: Builtin Classes
+Hassium comes with some builtin classes that you can call static functions from. The most common example of this is the Console class. In Hassium, the Console class contains functions for manipulating the console, including beeping, title management, colors, and more. Let's take a look at the beep() function of the Console class in a program that uses ```pause()``` to trigger sounds form the console.
+```
+func main() {
+    println("Press any key to hear a generic beep");
+    pause();
+    Console.beep();
+    println("Press any key to hear a beep at 30,000 hertz for 4 seconds");
+    pause();
+    Console.beep(30000, 4000);
+}
+```
+
+The program starts with prompting the user to hit a key to continue. This is then done with the ```pause()``` function, which halts execution until a key has been pressed. After the pause there is the line ```Console.beep();```. This makes a generic beeping sound from your speakers. Following this there is another message and a ```pause()```, then beep() is called again, this time with two arguments ```Console.beep(30000, 4000);```. The two arguments are the pitch in hertz (30,000 might hertz your ear a bit. No? Okay, I'm done) and the second is the duration of the beep in milliseconds. These two arguments effect how the beep is being produced and heard.
+
+What's most important to note here is that in order to call the function ```beep()``` you must reference it with ```Console.beep()```. That is because Console is the class that contains the function itself.
