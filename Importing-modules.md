@@ -46,7 +46,7 @@ println(def);
 ```
 With the second syntax, it puts the contents of the module into a variable called myModule, so it doesn't go in the global namespace and you can use it like this :
 ```go
-import "myModule.has" as myModule;
+use "myModule.has" as myModule;
 println(myModule.abc());
 println(myModule.def);
 ```
