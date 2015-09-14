@@ -32,15 +32,15 @@ def = 5;
 ```
 You can import it like this :
 ```go
-import "myModule.has";
+use "myModule.has";
 ```
 or like this :
 ```go
-import "myModule.has" as myModule;
+use "myModule.has" as myModule;
 ```
 With the first syntax, all of the members of the module will be put in the global namespace.
 ```go
-import "myModule.has";
+use "myModule.has";
 println(abc());
 println(def);
 ```
