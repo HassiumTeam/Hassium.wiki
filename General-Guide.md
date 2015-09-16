@@ -57,3 +57,31 @@ func main() {
 The program starts with prompting the user to hit a key to continue. This is then done with the ```pause()``` function, which halts execution until a key has been pressed. After the pause there is the line ```Console.beep();```. This makes a generic beeping sound from your speakers. Following this there is another message and a ```pause()```, then beep() is called again, this time with two arguments ```Console.beep(30000, 4000);```. The two arguments are the pitch in hertz (30,000 might hertz your ear a bit. No? Okay, I'm done) and the second is the duration of the beep in milliseconds. These two arguments effect how the beep is being produced and heard.
 
 What's most important to note here is that in order to call the function ```beep()``` you must reference it with ```Console.beep()```. That is because Console is the class that contains the function itself.
+
+## Part 5: Builtin Modules
+Hassium comes with a few builtin modules that you can use in your project. These modules contain classes with methods that aren't necessarily used all the time, so they don't clog up RAM. The syntax for using a module in your project is:
+```
+use <ModName>;
+```
+
+Generally this should go at the top of the file although it can go almost anywhere in the program.
+
+Let's take a look at the IO module, which contains the classes File, Dictionary, and Path. This module is imported with ```use IO;```. Now in our ```func main()``` we can call these classes and their methods. Let's take a look at an example of a program that reads the text from a file path and displays it.
+
+```
+use IO;
+
+func main() {
+    print("Enter the path to a file: ");
+    path = input();
+    if (File.exists(path)) {
+        contents = File.readText(path);
+        println(contents);
+    }
+    else {
+        println("File does not exist!");
+    }
+}
+```
+
+We start with prompting the user for a path, the user enters one into the variable ```path```. The program then uses an if statement to check if the file exists, and if so reads the text from the file path and displays it. If the file does not exist it will display an error message.
