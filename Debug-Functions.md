@@ -7,7 +7,7 @@ Returns a dictionary of strings that has the name and value of all the variables
 println(Debug.localVariables());
 ```
 
-### ```Dictionary Debug.globalVariables()
+### ```Dictionary Debug.globalVariables()```
 Returns a dictionary of strings that has the name and value of all the variables in the global scope.
 ```
 println(Debug.globalVariables());
