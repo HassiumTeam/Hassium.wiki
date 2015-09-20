@@ -119,3 +119,29 @@ func main() {
     MyClass.MyFunc();
 }
 ```
+
+## Labels and Gotos
+
+Note: Labels and gotos are always highly discouraged as they lead to spaghetti code.
+
+Syntax:
+```go
+<labelName>:
+<code>
+goto <labelName;
+```
+
+A label defines a place in the program similar to a breakpoint. By itself it doesn't do anything. A goto goes to the label, moving execution to that point.
+
+Example:
+```go
+func main () {
+    x = 0;
+    a:
+    x++;
+    println(x);
+    if (x < 10)
+        goto a;
+    println("Done");
+}
+```
