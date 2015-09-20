@@ -26,6 +26,31 @@ while (true) {
 } # Infinite loop
 ```
 
+## Do While Loop
+
+Syntax:
+```go
+do
+    <statements>
+while (<condition>);
+```
+
+Executes statements, then determines if a condition returns true executes the statements repeatedly until the condition returns false.
+
+Example:
+```go
+ids = [6, 7, 8, 10];
+sum = 0;
+i = 0;
+
+do {
+    sum += ids[i];
+    i++;
+} while (i < 4);
+
+println(sum);
+```
+    
 ## For loop
 
 Syntax:
