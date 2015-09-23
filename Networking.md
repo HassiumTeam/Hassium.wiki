@@ -7,7 +7,9 @@ Note: To use this module you must put a ```use Net;``` at the top of your progra
 This class must be instantiated with ```myWebClient = new WebClient()```
 
 ### Constructor
-```WebClient()```
+```
+WebClient()
+```
 
 ### string WebClient.downloadString(string address)
 Downloads a string from the specified URL and returns it.
