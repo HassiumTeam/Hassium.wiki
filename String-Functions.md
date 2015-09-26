@@ -16,19 +16,19 @@ myStr = "hello";
 println(myStr.toUpper());
 ```
 
-#### ```bool String.begins(string prefix)```
+#### ```bool String.startsWith(string prefix)```
 Returns true if the string starts with the speicified prefix, otherwise returns false.
 ```go
-if (args[0].begins("abc"))
+if (args[0].startsWith("abc"))
 	println("args[0] starts with abc");
 else
 	println("args[0] doesn't start with abc");
 ```
 
-#### ```bool String.ends(string suffix)```
+#### ```bool String.endsWith(string suffix)```
 Returns true if the string ends with the speicified sufix, otherwise returns false.
 ```go
-if (args[0].ends("xyz"))
+if (args[0].endsWith("xyz"))
 	println("args[0] ends with xyz");
 else
 	println("args[0] doesn't start with xyz");
