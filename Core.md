@@ -151,22 +151,22 @@ func main () {
 You can declare a tuple in Hassium with either:
 ```
 tuple <TupleName> (<values>);
-```
+```go
 OR
-```
+```go
 tuple <TupleName> <values>;
 ```
 
 Here is an example tuple:
-```
+```go
 tuple myTuple = ("this", 4, 5);
 ```
 
 To access values from this we can do:
-```
+```go
 println(myTuple.Item0);
 println(myTuple.Item1);
 println(myTuple.Item2);
 ```
 
-In addition you can also use the ``Tuple.add()``` and ```Tuple.remove()``` methods on the tuple object.
+In addition you can also use the ```go Tuple.add()``` and ```go Tuple.remove()``` methods on the tuple object.
