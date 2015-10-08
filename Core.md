@@ -149,9 +149,9 @@ func main () {
 ## Tuples
 
 You can declare a tuple in Hassium with either:
-```
-tuple <TupleName> (<values>);
 ```go
+tuple <TupleName> (<values>);
+```
 OR
 ```go
 tuple <TupleName> <values>;
