@@ -169,4 +169,4 @@ println(myTuple.Item1);
 println(myTuple.Item2);
 ```
 
-In addition you can also use the ```go Tuple.add()``` and ```go Tuple.remove()``` methods on the tuple object.
+In addition you can also use the ```Tuple.add()``` and ```Tuple.remove()``` methods on the tuple object.
