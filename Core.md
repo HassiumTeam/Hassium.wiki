@@ -145,3 +145,28 @@ func main () {
     println("Done");
 }
 ```
+
+## Tuples
+
+You can declare a tuple in Hassium with either:
+```
+tuple <TupleName> (<values>);
+```
+OR
+```
+tuple <TupleName> <values>;
+```
+
+Here is an example tuple:
+```
+tuple myTuple = ("this", 4, 5);
+```
+
+To access values from this we can do:
+```
+println(myTuple.Item0);
+println(myTuple.Item1);
+println(myTuple.Item2);
+```
+
+In addition you can also use the ``Tuple.add()``` and ```Tuple.remove()``` methods on the tuple object.
