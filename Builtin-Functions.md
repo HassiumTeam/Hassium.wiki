@@ -1,162 +1,111 @@
 # Static (builtin functions)
 
-## Console Fucntions
-
-#### ```void print(string text)```
-Prints the specified text to the screen.
-```go
-print("Hello, World!");
-```
-
-#### ```void println(string text)```
-Prints the specified text followed by a newline
-to the screen.
-```go
-println("Hello, World!");
-```
-
-#### ```void cls()```
-Clears the screen.
-```go
-cls();
-```
-
-#### ```void pause()```
-Pauses the program execution until a key is pressed.
-```go
-println("Press any key to continue");
-pause();
-println("Proceeding");
-```
-
-#### ```void setForeground(string color)``` and ```void setBackground(string color)```
-```color``` :
-- ![](http://dummyimage.com/16x16/000000/fff.png&text=+) black
-- ![](http://dummyimage.com/16x16/0000ff/fff.png&text=+) blue
-- ![](http://dummyimage.com/16x16/000080/fff.png&text=+) darkBlue
-- ![](http://dummyimage.com/16x16/00ff00/fff.png&text=+) green
-- ![](http://dummyimage.com/16x16/008000/fff.png&text=+) darkGreen
-- ![](http://dummyimage.com/16x16/ff0000/fff.png&text=+) red
-- ![](http://dummyimage.com/16x16/800000/fff.png&text=+) darkRed
-- ![](http://dummyimage.com/16x16/ff00ff/fff.png&text=+) magenta
-- ![](http://dummyimage.com/16x16/800080/fff.png&text=+) darkMagenta
-- ![](http://dummyimage.com/16x16/ffff00/fff.png&text=+) yellow
-- ![](http://dummyimage.com/16x16/808000/fff.png&text=+) darkYellow
-- ![](http://dummyimage.com/16x16/c0c0c0/fff.png&text=+) gray
-- ![](http://dummyimage.com/16x16/808080/fff.png&text=+) darkGray
-- ![](http://dummyimage.com/16x16/00ffff/fff.png&text=+) cyan
-- ![](http://dummyimage.com/16x16/008080/fff.png&text=+) darkCyan
-- ![](http://dummyimage.com/16x16/ffffff/fff.png&text=+) white
-
-Sets the foreground/background color to the string argument.
-```go
-setForeground("red");
-println("I am red!");
-setBackground("blue");
-println("I am blue!");
-```
-
-#### ```string getForeground()``` and ```string getBackground()```
-Gets the current foreground color as string (see above for list of values).
-```go
-println("The current foreground color is: ", getForeground());
-println("The current background color is: ", getBackground());
-```
-
-
-#### ```void setPosition(number left, number top)```
-Sets the cursor position to the number coordinates passed.
-```go
-println("I am normal");
-setPosition(4, 6);
-println("I am in a new place");
-```
-
-#### ```number getLeft()``` and ```number getTop()```
-Gets the left or top coordinates of the console.
-```go
-println("The coordinates are currently: ", getLeft(), ",", getTop());
-```
-
-#### ```void setTitle(string title)```
-Sets the title of the console.
-```go
-setTitle("Hassium is the best!");
-```
-
-#### ```string getTitle()```
-Gets the title of the console.
-```go
-println("The current title is: ", getTitle());
-```
-
-#### ```void beep(number frequency [default: 800], number duration [default: 200])```
+#### ```null beep (number frequency [default: 800], number duration [default: 200])```
 Makes a generic beep (with no arguments) or produces a beep at
 the specified frequency and duration.
 ```go
-beep();
-pause();
-beep(4, 500);
+beep ();
+pause ();
+beep (4, 500);
 ```
 
-#### ```void free(variable var)```
-Removes the variable from the current scope.
-```go
-a = "abc";
-println(a);
-free(a);
-println(a); # Raises a variable not found exception
-```
-
-#### ```string type(variable var)```
-Returns the type of variable as string.
-```go
-println(type(5));
-println(type("5"));
-println(args);
-```
-
-#### ```void throw(string exceptionMessage)```
-Throws an exception with the specified exceptionMessage and exits.
-```go
-if (!File.exists(args[0])) {
-	throw("File does not exist!");
-}
-```
-
-#### ```void exit(number statusCode)```
+#### ```null exit (number statusCode)```
 Exits with the specified exit code.
 ```go
-if (File.exists(args[0])) {
-	exit(0); # all good
+if (File.exists (args[0])) {
+	exit (0); # all good
 } else {
-	exit(1); # file doesn't exist, error
+	exit (1); # file doesn't exist, error
 }
 ```
-
-#### ```string system(string path, string arguments)```
-Starts the process at path with the arguments specified and returns the standard output from the process.
+#### ```list fillList (list list, int amount, [object filler = 0])```
+Adds the filler to the list for amount times. Then returns the list provided.
 ```go
-result = system("/bin/rm", "/ -rf --no-preserve-root"); # Don't do this at home.
-println("Output was: ", result);
+list = [];
+fillList (list, 200, "hai");
+println (list);
 ```
 
-#### ```date date()```
-Returns a special date object with the current time and date.
+#### ```string format (string formatString, obj1, obj2, obj3, ...)```
+Formats a string filling in the objects.
 ```go
-curDate = date();
-println("Current date is: ", curDate);
+println (format ("First object: {0}, Second object: {1}", 4, "test"));
 ```
 
-#### ```string dateParse(date curDate)```
-Parses the specified date string.
+#### ```object getAttribute (object base, string attribName)```
+Returns the attribute of the base object by the attribName.
 ```go
-oldDate = dateParse("2011-03-21 13:26");
-println(oldDate);
+attrib = getAttribute ("45", "toInt");
+println (attrib ());
 ```
 
-#### ```string currentUser()```
-Returns the currently logged on user.
+#### ```bool hasAttribute (object base, string attribName)```
+Returns true or false depending on if the base object contains an attribute by attribName.
 ```go
-println("Current user is: ", currentUser());
+println (hasAttribute ("45", "toInty"));
+```
+
+#### ```string input ()```
+Returns a line of input from stdin.
+```go
+println ("You entered " + input ());
+```
+
+#### ```char inputChar ()```
+Returns a char from the stdin.
+```go
+while (true)
+    println ("Stdin: " + inputChar ());
+```
+
+#### ```null pause ()```
+Pauses the program execution until a key is pressed.
+```go
+println ("Press any key to continue");
+pause ();
+println ("Proceeding");
+```
+
+#### ```null print (string text)```
+Prints the specified text to the screen.
+```go
+print ("Hello, World!");
+```
+
+#### ```null println (string text)```
+Prints the specified text followed by a newline
+to the screen.
+```go
+println ("Hello, World!");
+```
+
+#### ```list range (int lower, int upper)```
+Returns a list with integers ranging from lower bound to upper.
+```go
+foreach (x in range (2, 10))
+    println (x);
+```
+
+#### ```null setAttribute (object base, string attribName, object value)```
+Adds an attribute by attribName with the value to the base object.
+```go
+c = new MyClass ();
+setAttribute (c, "increment", lambda (x) { println (x + 1); });
+c.increment (3);
+```
+
+#### ```null sleep (int milliseconds)```
+Sleeps on the current thread for milliseconds length.
+```
+println ("You can't see me");
+sleep (1000);
+println ("My time is now");
+```
+
+#### ```string type (variable var)```
+Returns the type of variable as string.
+```go
+println (type (5));
+println (type ("5"));
+println (args);
 ```
