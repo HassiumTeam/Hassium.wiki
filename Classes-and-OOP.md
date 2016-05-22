@@ -84,6 +84,7 @@ func main () {
     println (calc2.mul ()); # prints 105
     println (calc2.div ()); # prints 0.46666
 }
+```
 
 ## 3. Inheriting Classes
 
