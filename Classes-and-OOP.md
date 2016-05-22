@@ -85,7 +85,7 @@ func main () {
     println (calc2.div ()); # prints 0.46666
 }
 
-# 3. Inheriting Classes
+## 3. Inheriting Classes
 
 A class can extend and inherit the attributes from another class. A class can inherit from an infinite amount of other classes. This is useful for a class that contains some basic attributes, but you wish to expand on to add more advanced attributes.
 
