@@ -69,7 +69,7 @@ func add (x : int, y : int) {
 Now when the user tries to pass in a string, it will give a runtime exception saying that an argument was not of the proper type.
 
 Much like parameters, the type of the return value can also be enforced, while not as important this can still make your code much more readable. Here is a complete example of the ```add``` function with type enforcement:
-```
+```go
 func add (x : int, y : int) : int {
     return x + y;
 }
