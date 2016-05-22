@@ -84,3 +84,49 @@ func main () {
     println (calc2.mul ()); # prints 105
     println (calc2.div ()); # prints 0.46666
 }
+
+# 3. Inheriting Classes
+
+A class can extend and inherit the attributes from another class. A class can inherit from an infinite amount of other classes. This is useful for a class that contains some basic attributes, but you wish to expand on to add more advanced attributes.
+
+Let's create a class ```Dog```. This class should take in a name and weight, as well as contain a few basic methods like barking.
+```go
+class Dog {
+    func new (name : string, weight : int) {
+        this.name = name;
+        this.weight = weight;
+    }
+    func speak () {
+        println ("Bark!");
+    }
+}
+```
+
+This is all well and nice, but say you wanted to create a class specifically to represent a big dog. This class still needs the name and weight, but it should also have a method for retrieve, and it should bark extra loud. Since our ```Dog``` class already has a constructor that does what we need for the ```BigDog``` class, we can simply have the ```BigDog``` class inherit it.
+```go
+class BigDog : Dog {
+}
+```
+
+Now the class ```BigDog``` is a copy of the ```Dog``` class, it's constructor and ```speak``` function imported over. We can add in the method called retrieve now:
+```go
+class BigDog : Dog {
+    func retrieve () {
+        println ("Here's the ball!");
+    }
+}
+```
+
+This is almost complete, but remember we said that for the ```BigDog``` class we wanted the speak method to behave differently. To do this we will make use of something called overriding, where if the class that is doign the inheriting (in this case ```BigDog```), any methods it has that are of the same name as the methods of the base class override those of the base class. Simply put, we just need to write a function called ```speak``` in ```BigDog``` to take care of this.
+```go
+class BigDog : Dog {
+    func retrieve () {
+        println ("Here's the ball!");
+    }
+    func speak () {
+        println ("GROWL, GROWL. BARK BARK!");
+    }
+}
+```
+
+Now you have a class that inherits a constructor from a base class, has it's own unique methods, and overrides a method from the base class.
