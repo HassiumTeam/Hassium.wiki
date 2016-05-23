@@ -81,7 +81,7 @@ func main () {
 ```
 
 Since it returns a ```list```, which is iterable, we can use this call as the object for our ```foreach``` loop. Here is the counting code with a foreach loop:
-```
+```go
 foreach (counter in range (0, 11)) {
     println (counter);
 }
