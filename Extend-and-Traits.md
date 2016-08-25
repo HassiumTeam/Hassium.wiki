@@ -21,13 +21,13 @@ func main () {
 ## 2. Traits
 
 Traits are a construct used to check if a class matches a certain blueprint or format. It is important to know that classes cannot be of the type trait, merely checked to see if they match it. The syntax for a trait is:
-```trait <name> { <name> : <type>; ... }```.
+```trait <name> { <name> : <type>, ... }```.
 
 Let's create one to check to see if a class can preform additive methods. We'll call this trait ```addable```.
 ```go
 trait Addable {
-    add : func;
-    sub : func;
+    add : func,
+    sub : func
 }
 ```
 
