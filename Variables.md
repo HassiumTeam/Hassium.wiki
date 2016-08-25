@@ -45,3 +45,24 @@ func main () {
     println (msg);
 }
 ```
+
+Global variables can also be assigned to using the ```global``` keyword inside of a function. Here is a sample of what the ```global``` keyword can do:
+```go
+func main () {
+    global msg = "I am a global variable, declared inside a function";
+    test ();
+}
+func test () {
+    println (msg);
+}
+```
+
+### 1.4 Enforced Local Variables
+
+Variable assignments can be enforced with a specified type, this can make your code more clear and ensures type safety, although it is by no means required. The syntax of enforced declaration is: ```<type> <name> = <value>```. Here is an example showing type enforcement in action and what happens when it fails:
+```go
+func main () {
+    int a = 4; # This is just fine, 4 is an int, matching the type in the enforcement.
+    float b = "fail"; # This will raise an exception because "fail" is not a float.
+}
+```
