@@ -1,5 +1,7 @@
 Like most every other programming language, Hassium allows you to define your own functions to use and call at your leisure. The parts of a function consist of the name, the parameter list, the body, and the return value.
 
+## 1.1 Declaring Functions
+
 The syntax for defining a function is ```func <name> (<parameter> [: type]) [: returnType] { <body> }```
 To define a function in the global namespace. Move your cursor to under the closing ```}``` after main and type the following:
 ```go
@@ -24,6 +26,8 @@ func main () {
 ```
 
 You should see the output on your screen ```You passed: 5\nYou passed: 7```. This is because when you sent in the integers 5 and 7, they became the value that was assigned to the parameters x and y.
+
+## 1.2 Returning from a Function
 
 The last part of a function is the return value. This is the value that a function sends back after executing it's block of code. For ```add```, we would want to send back an integer that is the result of ```x + y```. This can be done using the ```return``` keyword, which will take an expression and send it back to the caller. Once again, let's modify ```add```.:
 ```go
@@ -51,6 +55,31 @@ func main () {
     println (add (4, 5, 6)); # Calls the add with three parameters.
 }
 ```
+
+## 1.3 Variadic Parameters
+
+Variadic parameters are parameters that allow for an infinite amount of parameters to be added to the function call that map to a list for the function to use. Variadic parameters should be the last parameter in the function declaration. A variadic parameter is declared using the ```params``` keyword:
+```go
+func test (str : string, i : int, params args) {
+    println ("Passed " + str);
+    println ("Passed " + i);
+    foreach (arg in args) {
+        println ("Passed " + arg);
+    }
+}
+```
+
+When this function is called, it demands an integer, followed by a string, followed by an infinite amount of any parameter. There are two ways to call this from ```main```:
+```go
+func main () {
+    test ("one", 2, "three", 4, "five", 6);
+    test ("one", 2, ["three", 4, "five", 6]);
+}
+```
+
+Both of these calls produce the same output, in the first call, the last three arguments are added to the list ```args``` parameter. In the second one, the list is simply passed as the ```args```.
+
+## 1.4 Type Enforcement
 
 The last nuance to function making is specifying parameter and return types. Our add function currently works because we know that it should take in two integers. But what if a less experienced user passed in a string to add, like so:
 ```go
