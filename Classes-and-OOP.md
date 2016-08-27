@@ -131,3 +131,26 @@ class BigDog : Dog {
 ```
 
 Now you have a class that inherits a constructor from a base class, has it's own unique methods, and overrides a method from the base class.
+
+## 4. Private Members
+
+Sometimes a class can have members which do not need to (or should not) be accessed from outside the class declaration. These members are prefixed with the ```priv``` keyword. Let's start with looking at a private function inside a class:
+```go
+func main () {
+    c = new MyClass ();
+    c.publicFunc ();
+    c.privateFunc (); # Throws an exception since privateFunc is private.
+}
+class MyClass {
+    func new () {}
+    func publicFunc () {
+        println ("This is a public func!");
+        this.privateFunc (); # Fine since calling a private func from inside the class it was declared.
+    }
+    priv func privateFunc () {
+        println ("This is a private func!");
+    }
+}
+```
+
+The first call is to ```c.publicFunc ()```, which displays a message, then calls ```privateFunc ()```, which is valid because it is being called from inside the declaring class. The second call from ```main ()``` is directly to ```privateFunc ()```, which is invalid and throws an exception saying that ```privateFunc ()``` is private.
