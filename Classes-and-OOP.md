@@ -74,7 +74,7 @@ class Calculator {
 }
 ```
 
-Now we can start calling these methods in an object oriented manor:
+Now we can start calling these methods in an object oriented manner:
 ```go
 func main () {
     calc1 = new Calculator (4, 5);
